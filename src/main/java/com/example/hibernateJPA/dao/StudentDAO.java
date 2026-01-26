@@ -11,4 +11,12 @@ public interface StudentDAO {
     Student findById(Integer id);
 
     List<Student> findAll();
+
+    List<Student> orderBy(String field);
+
+    void update(Student student);
+
+    void deleteByLastName(String lastName);
+
+    void delete(int studentId);
 }

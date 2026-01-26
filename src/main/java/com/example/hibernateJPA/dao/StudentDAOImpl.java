@@ -35,4 +35,30 @@ public class StudentDAOImpl implements StudentDAO{
         TypedQuery<Student> query = entityManager.createQuery("FROM Student", Student.class);
         return query.getResultList();
     }
+
+    @Override
+    public List<Student> orderBy(String field) {
+        TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY :parameterField", Student.class);
+        query.setParameter("parameterField", field); // parameterField is a placeholder for the field name
+        return query.getResultList();
+    }
+
+    @Override
+    @Transactional
+    public void update(Student student) {
+        entityManager.merge(student);
+    }
+
+    @Override
+    @Transactional
+    public void deleteByLastName(String lastName){
+        entityManager.createQuery("DELETE FROM Student where lastName=:parameterField").setParameter("parameterField", lastName).executeUpdate();
+    }
+
+    @Override
+    @Transactional
+    public void delete(int studentId) {
+        Student student = entityManager.find(Student.class, studentId);
+        entityManager.remove(student);
+    }
 }

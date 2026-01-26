@@ -22,11 +22,66 @@ public class HibernateJpaApplication {
     public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
         return runner -> {
 //            createStudent(studentDAO);
-//            createMultipleStudents(studentDAO);
+            createMultipleStudents(studentDAO);
 //            System.out.println(studentDAO.findById(1));
 //            readStudent(studentDAO);
-            listAllStudents(studentDAO);
+//            listAllStudents(studentDAO);
+//            orderStudentsBy(studentDAO, "firstName");
+//            orderStudentsBy(studentDAO, "lastName");
+//            updateStudent(studentDAO);
+//            deleteStudentById(studentDAO);
+//            deleteStudentByLastName(studentDAO, "Public");
         };
+    }
+
+    private void deleteStudentById(StudentDAO studentDAO) {
+        int studentId = 2;
+        System.out.println("Deleting Student with ID = " + studentId);
+        studentDAO.delete(studentId);
+        System.out.println("Listing remaining Students:");
+        listAllStudents(studentDAO);
+    }
+
+    private void deleteStudentByLastName(StudentDAO studentDAO, String lastName){
+        System.out.println("Deleting student with lastname as " + lastName + ".......");
+        studentDAO.deleteByLastName(lastName);
+        System.out.println("All Students.....");
+        listAllStudents(studentDAO);
+    }
+
+    private void updateStudent(StudentDAO studentDAO){
+        System.out.println("Updating student....");
+
+        // retrieve student based on the id
+        int studentId = 1;
+        Student student = studentDAO.findById(studentId);
+
+        // change first name to "Scooby"
+        System.out.println("Updating student first name to 'Scooby'....");
+        student.setFirstName("Scooby");
+
+        // change last name to "Doo"
+        System.out.println("Updating student last name to 'Doo'....");
+        student.setLastName("Doo");
+
+        // change email to "sco.doo@xyz.com"
+        System.out.println("Updating student email to 'sco.doo@xyz.com'....");
+        student.setEmail("sco.doo@xyz.com");
+
+        // update the student
+        studentDAO.update(student);
+
+        // display the updated student
+        System.out.println("Updated student: " + studentDAO.findById(studentId));
+    }
+
+    private void orderStudentsBy(StudentDAO studentDAO, String field){
+        System.out.println("Ordering students by " + field + "....");
+        var students = studentDAO.orderBy(field);
+
+        for (Student student : students) {
+            System.out.println(student);
+        }
     }
 
     private void listAllStudents(StudentDAO studentDAO){
